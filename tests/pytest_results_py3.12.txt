@@ -1,4 +1,4 @@
-Pytest results (Python 3.12) - 2026-12-01T06:16:27Z
+Pytest results (Python 3.12) - 2026-12-04T08:48:42Z
 
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
@@ -34,26 +34,4 @@ tests/test_blast.py::TestBlast::test_blast_bad_fasta PASSED              [  9%]
 tests/test_blast.py::TestBlast::test_blast_bad_program PASSED            [  9%]
 tests/test_blast.py::TestBlast::test_blast_bad_seq PASSED                [ 10%]
 tests/test_blast.py::TestBlast::test_blast_db_missing PASSED             [ 10%]
-tests/test_blast.py::TestBlast::test_blast_nt PASSED                     [ 10%]
-tests/test_blat.py::TestBlat::test_blat_aa PASSED                        [ 11%]
-tests/test_blat.py::TestBlat::test_blat_aa_RNA PASSED                    [ 11%]
-tests/test_blat.py::TestBlat::test_blat_aa_protein PASSED                [ 12%]
-tests/test_blat.py::TestBlat::test_blat_bad_assembly PASSED              [ 12%]
-tests/test_blat.py::TestBlat::test_blat_bad_fasta PASSED                 [ 12%]
-tests/test_blat.py::TestBlat::test_blat_bad_fileformat PASSED            [ 13%]
-tests/test_blat.py::TestBlat::test_blat_bad_seqtype PASSED               [ 13%]
-tests/test_blat.py::TestBlat::test_blat_bad_txt PASSED                   [ 14%]
-tests/test_blat.py::TestBlat::test_blat_nt PASSED                        [ 14%]
-tests/test_blat.py::TestBlat::test_blat_nt_DNA PASSED                    [ 14%]
-tests/test_blat.py::TestBlat::test_blat_nt_RNA PASSED                    [ 15%]
-tests/test_blat.py::TestBlat::test_blat_nt_fasta PASSED                  [ 15%]
-tests/test_blat.py::TestBlat::test_blat_nt_json PASSED                   [ 16%]
-tests/test_blat.py::TestBlat::test_blat_nt_protein PASSED                [ 16%]
-tests/test_blat.py::TestBlat::test_blat_nt_transDNA PASSED               [ 16%]
-tests/test_blat.py::TestBlat::test_blat_nt_txt PASSED                    [ 17%]
-tests/test_blat.py::TestBlat::test_blat_shortseq PASSED                  [ 17%]
-tests/test_cbio.py::TestCbioSearch::test_cbio_search FAILED              [ 18%]
-tests/test_cbio.py::TestCbio::test_cbio_download PASSED                  [ 18%]
-tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files PASSED [ 18%]
-tests/test_cbio.py::TestCbio::test_error_cbio_download PASSED            [ 19%]
-tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata 
+tests/test_blast.py::TestBlast::test_blast_nt 
