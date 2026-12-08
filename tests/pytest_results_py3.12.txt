@@ -1,4 +1,4 @@
-Pytest results (Python 3.12) - 2026-12-04T08:48:42Z
+Pytest results (Python 3.12) - 2026-12-08T04:43:43Z
 
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
@@ -34,4 +34,506 @@ tests/test_blast.py::TestBlast::test_blast_bad_fasta PASSED              [  9%]
 tests/test_blast.py::TestBlast::test_blast_bad_program PASSED            [  9%]
 tests/test_blast.py::TestBlast::test_blast_bad_seq PASSED                [ 10%]
 tests/test_blast.py::TestBlast::test_blast_db_missing PASSED             [ 10%]
-tests/test_blast.py::TestBlast::test_blast_nt 
+tests/test_blast.py::TestBlast::test_blast_nt PASSED                     [ 10%]
+tests/test_blat.py::TestBlat::test_blat_aa PASSED                        [ 11%]
+tests/test_blat.py::TestBlat::test_blat_aa_RNA PASSED                    [ 11%]
+tests/test_blat.py::TestBlat::test_blat_aa_protein PASSED                [ 12%]
+tests/test_blat.py::TestBlat::test_blat_bad_assembly PASSED              [ 12%]
+tests/test_blat.py::TestBlat::test_blat_bad_fasta PASSED                 [ 12%]
+tests/test_blat.py::TestBlat::test_blat_bad_fileformat PASSED            [ 13%]
+tests/test_blat.py::TestBlat::test_blat_bad_seqtype PASSED               [ 13%]
+tests/test_blat.py::TestBlat::test_blat_bad_txt PASSED                   [ 14%]
+tests/test_blat.py::TestBlat::test_blat_nt PASSED                        [ 14%]
+tests/test_blat.py::TestBlat::test_blat_nt_DNA PASSED                    [ 14%]
+tests/test_blat.py::TestBlat::test_blat_nt_RNA PASSED                    [ 15%]
+tests/test_blat.py::TestBlat::test_blat_nt_fasta PASSED                  [ 15%]
+tests/test_blat.py::TestBlat::test_blat_nt_json PASSED                   [ 16%]
+tests/test_blat.py::TestBlat::test_blat_nt_protein PASSED                [ 16%]
+tests/test_blat.py::TestBlat::test_blat_nt_transDNA PASSED               [ 16%]
+tests/test_blat.py::TestBlat::test_blat_nt_txt PASSED                    [ 17%]
+tests/test_blat.py::TestBlat::test_blat_shortseq PASSED                  [ 17%]
+tests/test_cbio.py::TestCbioSearch::test_cbio_search FAILED              [ 18%]
+tests/test_cbio.py::TestCbio::test_cbio_download PASSED                  [ 18%]
+tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files PASSED [ 18%]
+tests/test_cbio.py::TestCbio::test_error_cbio_download PASSED            [ 19%]
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata FAILED      [ 19%]
+
+=================================== FAILURES ===================================
+________________________ TestBgee.test_bgee_expression _________________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+>       result_to_test = do_call(func, td[test]["args"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/from_json.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function bgee at 0x7fa4ed13e020>
+args = {'type': 'expression', 'gene_id': 'ENSBTAG00000047356'}
+
+    def do_call(func, args):
+        if isinstance(args, dict):
+>           return func(**args)
+                   ^^^^^^^^^^^^
+
+tests/from_json.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = 'ENSBTAG00000047356', type = 'expression', json = False
+verbose = True
+
+    def bgee(
+        gene_id,
+        type="orthologs",
+        json=False,
+        verbose=True,
+    ):
+        """
+        Get orthologs/expression data for a gene from Bgee (https://www.bgee.org/).
+    
+        Args:
+        type        type of data to retrieve ('expression' or 'orthologs')
+        gene_id     Ensembl gene ID
+        json        return JSON instead of DataFrame
+        verbose     log progress
+    
+        Returns requested information as a DataFrame or JSON.
+        """
+        if type == "expression":
+>           return _bgee_expression(gene_id, json=json, verbose=verbose)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gget/gget_bgee.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = 'ENSBTAG00000047356', json = False, verbose = True
+
+    def _bgee_expression(gene_id, json=False, verbose=True):
+        """
+        Get expression data from Bgee
+    
+        Args:
+    
+        :param gene_id: Ensembl gene ID(s)
+        :param json:    return JSON instead of DataFrame
+        :param verbose: log progress
+    
+        Returns requested information as a DataFrame or JSON
+        """
+        # if single Ensembl ID passed as string, convert to list
+        if isinstance(gene_id, str):
+            gene_ids = [gene_id]
+        else:
+            gene_ids = gene_id
+    
+        # make sure all gene IDs correspond to the same species
+>       species_set = {_bgee_species(gene_id, verbose=verbose) for gene_id in gene_ids}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gget/gget_bgee.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = 'ENSBTAG00000047356', verbose = True
+
+    def _bgee_species(gene_id: str, verbose=True):
+        """
+        Get species ID from Bgee
+        :param gene_id: Ensembl gene ID
+        :param verbose: log progress
+        :return: species ID
+        """
+    
+        if verbose:
+            logger.info(f"Getting species ID for gene {gene_id} from Bgee")
+    
+        response = requests.get(
+            "https://bgee.org/api/",
+            params={
+                "display_type": "json",
+                "page": "gene",
+                "action": "general_info",
+                "gene_id": gene_id,
+            },
+        )
+    
+        if not response.ok:
+>           raise RuntimeError(
+                f"Bgee API request returned with error code: {response.status_code}. "
+                "Please double-check the arguments and try again.\n"
+            )
+E           RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
+
+gget/gget_bgee.py:33: RuntimeError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:20 Getting species ID for gene ENSBTAG00000047356 from Bgee
+____________________ TestBgee.test_bgee_expression_multiple ____________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression_multiple>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+>       result_to_test = do_call(func, td[test]["args"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/from_json.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function bgee at 0x7fa4ed13e020>
+args = {'type': 'expression', 'gene_id': ['ENSBTAG00000047356', 'ENSBTAG00000018317']}
+
+    def do_call(func, args):
+        if isinstance(args, dict):
+>           return func(**args)
+                   ^^^^^^^^^^^^
+
+tests/from_json.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = ['ENSBTAG00000047356', 'ENSBTAG00000018317'], type = 'expression'
+json = False, verbose = True
+
+    def bgee(
+        gene_id,
+        type="orthologs",
+        json=False,
+        verbose=True,
+    ):
+        """
+        Get orthologs/expression data for a gene from Bgee (https://www.bgee.org/).
+    
+        Args:
+        type        type of data to retrieve ('expression' or 'orthologs')
+        gene_id     Ensembl gene ID
+        json        return JSON instead of DataFrame
+        verbose     log progress
+    
+        Returns requested information as a DataFrame or JSON.
+        """
+        if type == "expression":
+>           return _bgee_expression(gene_id, json=json, verbose=verbose)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gget/gget_bgee.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = ['ENSBTAG00000047356', 'ENSBTAG00000018317'], json = False
+verbose = True
+
+    def _bgee_expression(gene_id, json=False, verbose=True):
+        """
+        Get expression data from Bgee
+    
+        Args:
+    
+        :param gene_id: Ensembl gene ID(s)
+        :param json:    return JSON instead of DataFrame
+        :param verbose: log progress
+    
+        Returns requested information as a DataFrame or JSON
+        """
+        # if single Ensembl ID passed as string, convert to list
+        if isinstance(gene_id, str):
+            gene_ids = [gene_id]
+        else:
+            gene_ids = gene_id
+    
+        # make sure all gene IDs correspond to the same species
+>       species_set = {_bgee_species(gene_id, verbose=verbose) for gene_id in gene_ids}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gget/gget_bgee.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+gene_id = 'ENSBTAG00000047356', verbose = True
+
+    def _bgee_species(gene_id: str, verbose=True):
+        """
+        Get species ID from Bgee
+        :param gene_id: Ensembl gene ID
+        :param verbose: log progress
+        :return: species ID
+        """
+    
+        if verbose:
+            logger.info(f"Getting species ID for gene {gene_id} from Bgee")
+    
+        response = requests.get(
+            "https://bgee.org/api/",
+            params={
+                "display_type": "json",
+                "page": "gene",
+                "action": "general_info",
+                "gene_id": gene_id,
+            },
+        )
+    
+        if not response.ok:
+>           raise RuntimeError(
+                f"Bgee API request returned with error code: {response.status_code}. "
+                "Please double-check the arguments and try again.\n"
+            )
+E           RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
+
+gget/gget_bgee.py:33: RuntimeError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:20 Getting species ID for gene ENSBTAG00000047356 from Bgee
+_________________________ TestBgee.test_bgee_orthologs _________________________
+
+self = <tests.test_bgee.TestBgee testMethod=test_bgee_orthologs>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+        result_to_test = do_call(func, td[test]["args"])
+        if test == "test_cosmic_defaults":  # special case for cosmic
+            import numpy as np
+            expected_result = pd.DataFrame(expected_result[0])
+            expected_result = expected_result.replace({None: np.nan})
+            # result_to_test.equals(expected_result)
+            pd.testing.assert_frame_equal(result_to_test, expected_result)
+            return
+    
+        # If result is a DataFrame, convert to list
+        if isinstance(result_to_test, pd.DataFrame):
+            result_to_test = result_to_test.dropna(axis=1).values.tolist()
+    
+>       self.assertEqual(result_to_test, expected_result)
+E       AssertionError: Lists differ: [['EN[15 chars]6', '', 9925, 'Capra', 'hircus'], ['ENSBTAG000[6686 chars]di']] != [['EN[15 chars]6', 'LOC102175876', 9925, 'Capra', 'hircus'], [3910 chars]us']]
+E       
+E       First differing element 0:
+E       ['ENSCHIG00000017796', '', 9925, 'Capra', 'hircus']
+E       ['ENSCHIG00000017796', 'LOC102175876', 9925, 'Capra', 'hircus']
+E       
+E       First list contains 51 additional elements.
+E       First extra element 68:
+E       ['ENSG00000244734', 'HBB', 9606, 'Homo', 'sapiens']
+E       
+E       Diff is 10216 characters long. Set self.maxDiff to None to see it.
+
+tests/from_json.py:78: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_bgee.py:20 Getting species ID for gene ENSOARG00000019163 from Bgee
+INFO     gget.utils:gget_bgee.py:68 Getting orthologs for gene ENSOARG00000019163 from Bgee
+_______________________ TestCbioSearch.test_cbio_search ________________________
+
+self = <tests.test_cbio.TestCbioSearch testMethod=test_cbio_search>
+
+    def assert_equal(self: unittest.TestCase):
+        test = name
+        expected_result = td[test]["expected_result"]
+        result_to_test = do_call(func, td[test]["args"])
+        if test == "test_cosmic_defaults":  # special case for cosmic
+            import numpy as np
+            expected_result = pd.DataFrame(expected_result[0])
+            expected_result = expected_result.replace({None: np.nan})
+            # result_to_test.equals(expected_result)
+            pd.testing.assert_frame_equal(result_to_test, expected_result)
+            return
+    
+        # If result is a DataFrame, convert to list
+        if isinstance(result_to_test, pd.DataFrame):
+            result_to_test = result_to_test.dropna(axis=1).values.tolist()
+    
+>       self.assertEqual(result_to_test, expected_result)
+E       AssertionError: Lists differ: ['egc[32 chars]_msk_2026', 'egc_msk_tp53_ccr_2022', 'egc_mskc[421 chars]pub'] != ['egc[32 chars]_msk_tp53_ccr_2022', 'egc_mskcc_2020', 'egc_tm[405 chars]pub']
+E       
+E       First differing element 2:
+E       'egc_msk_2026'
+E       'egc_msk_tp53_ccr_2022'
+E       
+E       First list contains 1 additional elements.
+E       First extra element 25:
+E       'stes_tcga_pub'
+E       
+E         ['egc_msk_2017',
+E          'egc_msk_2023',
+E       -  'egc_msk_2026',
+E          'egc_msk_tp53_ccr_2022',
+E          'egc_mskcc_2020',
+E          'egc_tmucih_2015',
+E          'egc_trap_ccr_msk_2023',
+E          'egc_trap_msk_2020',
+E          'esca_broad',
+E          'esca_tcga',
+E          'esca_tcga_gdc',
+E          'esca_tcga_pan_can_atlas_2018',
+E          'escc_icgc',
+E          'escc_ucla_2014',
+E          'hgsoc_msk_2021',
+E          'hgsoc_tcga_gdc',
+E          'lgsoc_mapk_msk_2022',
+E          'msk_spectrum_tme_2022',
+E          'ov_tcga',
+E          'ov_tcga_pan_can_atlas_2018',
+E          'ov_tcga_pub',
+E          'ovarian_msk_2025',
+E          'ovary_cptac_gdc',
+E          'ovary_geomx_gray_foundation_2024',
+E          'scco_mskcc',
+E          'stes_tcga_pub']
+
+tests/from_json.py:78: AssertionError
+______________________ TestCellxgene.test_cellxgene_adata ______________________
+
+self = <tests.test_cellxgene.TestCellxgene testMethod=test_cellxgene_adata>
+
+    def test_cellxgene_adata(self):
+        test = "test_cellxgene_adata"
+        expected_result = cellxgene_dict[test]["expected_result"]
+        result_to_test = cellxgene(**cellxgene_dict[test]["args"])
+    
+        # Convert resulting AnnData object to dictionary
+        result_to_test = repr_dict(result_to_test)
+    
+>       self.assertEqual(result_to_test, expected_result)
+E       AssertionError: {'n_o[179 chars]ature_id', 'feature_name', 'feature_length'], 'layers': [None]} != {'n_o[179 chars]ature_id', 'feature_name', 'feature_length']}
+E       - {'layers': [None],
+E       -  'n_obs': 3679,
+E       ? ^
+E       
+E       + {'n_obs': 3679,
+E       ? ^
+E       
+E          'n_vars': 3,
+E          'obs': ['dataset_id',
+E                  'assay',
+E                  'suspension_type',
+E                  'sex',
+E                  'tissue_general',
+E                  'tissue',
+E                  'cell_type',
+E                  'disease',
+E                  'is_primary_data'],
+E          'var': ['soma_joinid', 'feature_id', 'feature_name', 'feature_length']}
+
+tests/test_cellxgene.py:47: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     gget.utils:gget_cellxgene.py:218 Fetching AnnData object from CZ CELLxGENE Discover. This might take a few minutes...
+=============================== warnings summary ===============================
+tests/test_blast.py::TestBlast::test_blast_nt
+  /home/runner/work/gget/gget/gget/gget_blast.py:327: FutureWarning: Passing literal html to 'read_html' is deprecated and will be removed in a future version. To read from a literal string, wrap it in a 'StringIO' object.
+    results_df = pd.read_html(str(dsc_table))[0]
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/swagger_spec_validator/validator12.py:18: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/swagger_spec_validator/ref_validators.py:14: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/swagger_spec_validator/validator20.py:18: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/bravado_core/swagger20_validator.py:6: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema import RefResolver
+
+tests/test_cbio.py::TestCbioSearch::test_cbio_search
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/bravado_core/spec.py:14: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+tests/test_cbio.py: 16 warnings
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/bravado_core/model.py:888: DeprecationWarning: jsonschema.RefResolver.in_scope is deprecated and will be removed in a future release.
+    with spec.resolver.in_scope(additional_uri):
+
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
+  /home/runner/work/gget/gget/gget/gget_cellxgene.py:222: FutureWarning: The argument `column_names` is deprecated and will be removed in a future release. Please use `obs_column_names` and `var_column_names` instead.
+    adata = cellxgene_census.get_anndata(
+
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
+tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/functools.py:912: ImplicitModificationWarning: Transforming to str index.
+    return dispatch(args[0].__class__)(*args, **kw)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+16155.98s call     tests/test_blast.py::TestBlast::test_blast_nt
+24.28s call     tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
+6.64s call     tests/test_archs4.py::TestArchs4::test_archs4_mouse_json_ensembl
+5.60s call     tests/test_cbio.py::TestCbio::test_cbio_download
+5.30s call     tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files
+5.11s call     tests/test_archs4.py::TestArchs4::test_archs4_tissue_ensembl
+3.41s call     tests/test_archs4.py::TestArchs4::test_archs4_tissue
+3.35s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_ensembl
+3.35s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_gene
+3.06s call     tests/test_archs4.py::TestArchs4::test_archs4_defaults
+=========================== short test summary info ============================
+FAILED tests/test_bgee.py::TestBgee::test_bgee_expression - RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
+FAILED tests/test_bgee.py::TestBgee::test_bgee_expression_multiple - RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
+FAILED tests/test_bgee.py::TestBgee::test_bgee_orthologs - AssertionError: Lists differ: [['EN[15 chars]6', '', 9925, 'Capra', 'hircus'], ['ENSBTAG000[6686 chars]di']] != [['EN[15 chars]6', 'LOC102175876', 9925, 'Capra', 'hircus'], [3910 chars]us']]
+
+First differing element 0:
+['ENSCHIG00000017796', '', 9925, 'Capra', 'hircus']
+['ENSCHIG00000017796', 'LOC102175876', 9925, 'Capra', 'hircus']
+
+First list contains 51 additional elements.
+First extra element 68:
+['ENSG00000244734', 'HBB', 9606, 'Homo', 'sapiens']
+
+Diff is 10216 characters long. Set self.maxDiff to None to see it.
+FAILED tests/test_cbio.py::TestCbioSearch::test_cbio_search - AssertionError: Lists differ: ['egc[32 chars]_msk_2026', 'egc_msk_tp53_ccr_2022', 'egc_mskc[421 chars]pub'] != ['egc[32 chars]_msk_tp53_ccr_2022', 'egc_mskcc_2020', 'egc_tm[405 chars]pub']
+
+First differing element 2:
+'egc_msk_2026'
+'egc_msk_tp53_ccr_2022'
+
+First list contains 1 additional elements.
+First extra element 25:
+'stes_tcga_pub'
+
+  ['egc_msk_2017',
+   'egc_msk_2023',
+-  'egc_msk_2026',
+   'egc_msk_tp53_ccr_2022',
+   'egc_mskcc_2020',
+   'egc_tmucih_2015',
+   'egc_trap_ccr_msk_2023',
+   'egc_trap_msk_2020',
+   'esca_broad',
+   'esca_tcga',
+   'esca_tcga_gdc',
+   'esca_tcga_pan_can_atlas_2018',
+   'escc_icgc',
+   'escc_ucla_2014',
+   'hgsoc_msk_2021',
+   'hgsoc_tcga_gdc',
+   'lgsoc_mapk_msk_2022',
+   'msk_spectrum_tme_2022',
+   'ov_tcga',
+   'ov_tcga_pan_can_atlas_2018',
+   'ov_tcga_pub',
+   'ovarian_msk_2025',
+   'ovary_cptac_gdc',
+   'ovary_geomx_gray_foundation_2024',
+   'scco_mskcc',
+   'stes_tcga_pub']
+FAILED tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata - AssertionError: {'n_o[179 chars]ature_id', 'feature_name', 'feature_length'], 'layers': [None]} != {'n_o[179 chars]ature_id', 'feature_name', 'feature_length']}
+- {'layers': [None],
+-  'n_obs': 3679,
+? ^
+
++ {'n_obs': 3679,
+? ^
+
+   'n_vars': 3,
+   'obs': ['dataset_id',
+           'assay',
+           'suspension_type',
+           'sex',
+           'tissue_general',
+           'tissue',
+           'cell_type',
+           'disease',
+           'is_primary_data'],
+   'var': ['soma_joinid', 'feature_id', 'feature_name', 'feature_length']}
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 5 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=========== 5 failed, 44 passed, 27 warnings in 16344.72s (4:32:24) ============
