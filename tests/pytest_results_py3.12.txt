@@ -1,11 +1,11 @@
-Pytest results (Python 3.12) - 2026-12-21T22:47:46Z
+Pytest results (Python 3.12) - 2026-12-24T20:57:27Z
 
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
 cachedir: .pytest_cache
 rootdir: /home/runner/work/gget/gget
 configfile: pyproject.toml
-plugins: cov-7.1.0, zarr-3.4.2, fast-array-utils-1.5.1
+plugins: cov-7.1.0, zarr-3.5.0, fast-array-utils-1.5.1
 collecting ... collected 250 items
 
 tests/test_8cube.py::TestSpecificity::test_specificity_basic PASSED      [  0%]
@@ -72,7 +72,7 @@ self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression>
 tests/from_json.py:65: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-func = <function bgee at 0x7f5806d4e480>
+func = <function bgee at 0x7f31d2d42e80>
 args = {'type': 'expression', 'gene_id': 'ENSBTAG00000047356'}
 
     def do_call(func, args):
@@ -183,7 +183,7 @@ self = <tests.test_bgee.TestBgee testMethod=test_bgee_expression_multiple>
 tests/from_json.py:65: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-func = <function bgee at 0x7f5806d4e480>
+func = <function bgee at 0x7f31d2d42e80>
 args = {'type': 'expression', 'gene_id': ['ENSBTAG00000047356', 'ENSBTAG00000018317']}
 
     def do_call(func, args):
@@ -456,16 +456,16 @@ tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================= slowest 10 durations =============================
-17528.03s call     tests/test_blast.py::TestBlast::test_blast_nt
-21.02s call     tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
-15.14s call     tests/test_8cube.py::TestSpecificity::test_specificity_basic
-4.63s call     tests/test_cbio.py::TestCbio::test_cbio_download
-3.88s call     tests/test_archs4.py::TestArchs4::test_archs4_mouse_json_ensembl
-3.52s call     tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files
-3.50s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_ensembl
-3.23s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_gene
-2.86s call     tests/test_archs4.py::TestArchs4::test_archs4_defaults
-2.76s call     tests/test_cbio.py::TestCbioSearch::test_cbio_search
+13979.55s call     tests/test_blast.py::TestBlast::test_blast_nt
+20.48s call     tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata
+3.85s call     tests/test_archs4.py::TestArchs4::test_archs4_mouse_json_ensembl
+3.50s call     tests/test_cbio.py::TestCbioSearch::test_cbio_search
+3.45s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_ensembl
+3.11s call     tests/test_archs4.py::TestArchs4::test_archs4_bad_gene
+2.90s call     tests/test_archs4.py::TestArchs4::test_archs4_defaults
+1.95s call     tests/test_archs4.py::TestArchs4::test_archs4_tissue_ensembl
+1.50s call     tests/test_bgee.py::TestBgee::test_bgee_orthologs
+1.46s call     tests/test_cbio.py::TestCbio::test_cbio_download_partially_existing_files
 =========================== short test summary info ============================
 FAILED tests/test_bgee.py::TestBgee::test_bgee_expression - RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
 FAILED tests/test_bgee.py::TestBgee::test_bgee_expression_multiple - RuntimeError: Bgee API request returned with error code: 404. Please double-check the arguments and try again.
@@ -536,4 +536,4 @@ FAILED tests/test_cellxgene.py::TestCellxgene::test_cellxgene_adata - AssertionE
            'is_primary_data'],
    'var': ['soma_joinid', 'feature_id', 'feature_name', 'feature_length']}
 !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 5 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-=========== 5 failed, 44 passed, 27 warnings in 17608.70s (4:53:28) ============
+=========== 5 failed, 44 passed, 27 warnings in 14039.77s (3:53:59) ============
